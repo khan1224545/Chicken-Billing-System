@@ -1,0 +1,29 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f8f8f8;
+  color: #333;
+}
+
+.container {
+  width: min(960px, 90%);
+  margin: 0 auto;
+  padding: 24px 0;
+}
+
+header, footer {
+  background: #1c2833;
+  color: #fff;
+}
+
+main {
+  background: #fff;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+a {
+  color: #0066cc;
+}

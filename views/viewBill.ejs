@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>H S TRADERS</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Roboto", sans-serif;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .hindi-font {
+        font-family: "Noto Sans Devanagari", sans-serif;
+      }
+
+      input[type="date"]::-webkit-inner-spin-button,
+      input[type="date"]::-webkit-calendar-picker-indicator,
+      input[type="number"]::-webkit-inner-spin-button,
+      input[type="number"]::-webkit-calendar-picker-indicator {
+        display: none;
+        -webkit-appearance: none;
+      }
+
+      .table-input {
+        outline: none;
+        border: none;
+        width: 100%;
+        text-align: center;
+        padding-inline: 5px;
+        background: transparent;
+      }
+
+      @media print {
+        .print {
+          display: none;
+        }
+
+        input {
+          background: transparent;
+        }
+
+        table {
+          position: relative;
+        }
+
+        table::before {
+          content: "KHAN";
+          position: absolute;
+          top: 30%;
+          left: 10%;
+          transform: translate(-50%, -50%);
+          font-size: 150px;
+          color: rgba(0, 0, 0, 0.1);
+          z-index: -1;
+          pointer-events: none;
+          white-space: nowrap;
+          transform: rotate(45deg);
+        }
+
+        .not-printable{
+            display:none;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="px-8">
+
+      <div class="text-center my-2 not-printable">
+        <a href="/" 
+                    class="inline-flex items-center justify-center rounded-lg bg-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-300">
+                    Add New Billing
+            </a>
+      </div>
+
+    <div class="rounded p-6 max-w-3xl mx-auto">
+
+      <!-- HEADER -->
+
+      <div class="text-center">
+
+        <div class="flex justify-between">
+          <img
+            class="w-[120px] h-[120px] mb-[-70px] ml-[-10px]"
+            style="transform: scaleX(-1); z-index: -1"
+            src="/images/chicken 2.jpeg"
+          />
+
+          <img
+            class="w-[120px] h-[120px] mb-[-70px]"
+            src="/images/chicken 2.jpeg"
+          />
+        </div>
+
+        <h1 class="text-green-600 font-bold text-5xl mb-2">
+          H S <span class="bg-green-600 text-white px-1">TRADERS</span>
+        </h1>
+
+        <div class="text-md text-green-600 font-[500]">
+
+          <p>Wholesaler & Retailer & Hotel Catering Chicken Suppliers</p>
+
+          <p>
+            Ashok Nagar,Gaiban Shah Dargah, Kamani Kurla
+            (W), Mumbai 400070
+          </p>
+
+          <div class="flex mt-2 justify-around">
+
+            <p>
+              <i class="fa-solid fa-phone"></i>
+              <i class="fa-brands fa-whatsapp"></i>
+              9930406823
+            </p>
+
+            <p>
+              <i class="fa-solid fa-phone"></i>
+              <i class="fa-brands fa-whatsapp"></i>
+              8767375792
+            </p>
+
+            <p>
+              <i class="fa-solid fa-phone"></i>
+              <i class="fa-brands fa-whatsapp"></i>
+              8318407245
+            </p>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- BILL INFO -->
+
+      <div class="mt-4">
+
+        <div class="text-green-600 flex justify-between text-sm font-bold">
+
+          <!-- NAME -->
+
+          <p>
+            <span>Name: </span>
+
+            <input
+              class="outline-none border-b border-green-600 text-center name-input"
+              type="text"
+              value="<%= billing.name || '' %>"
+            />
+          </p>
+
+          <!-- BILL NO -->
+
+          <p>
+            <span>Bill No: </span>
+
+            <input
+              readonly
+              class="bill-no-input outline-none border-b border-green-600 text-center name-input"
+              type="text"
+              value="<%= billing.billNo || '' %>"
+            />
+          </p>
+
+          <!-- BILL DATE -->
+
+          <p>
+            <span>Date:</span>
+
+            <input
+              class="outline-none border-b border-green-600 w-[82px]"
+              type="text"
+              value="<%= billing.billingDate 
+                ? new Date(billing.billingDate).toLocaleDateString('en-GB', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: '2-digit'
+                  }) 
+                : '' %>"
+            />
+          </p>
+
+        </div>
+      </div>
+
+      <!-- TABLE -->
+
+      <table class="w-full mt-4 border border-green-600">
+
+        <thead>
+
+          <tr class="bg-green-100">
+
+            <th class="border border-green-600 text-center px-2 py-1 text-sm">
+              DATE
+            </th>
+
+            <th class="border border-green-600 text-center px-2 py-1 text-sm">
+              QTY
+            </th>
+
+            <th class="border border-green-600 text-center px-2 py-1 text-sm">
+              WEIGHT
+            </th>
+
+            <th class="border border-green-600 text-center px-2 py-1 text-sm">
+              RATE
+            </th>
+
+            <th class="border border-green-600 text-center px-2 py-1 text-sm">
+              AMOUNT
+            </th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <% for(let i = 0; i < 12; i++) { %>
+
+            <% const item = billing.items[i] || {}; %>
+
+            <tr>
+
+              <!-- PURCHASE DATE -->
+
+              <td class="border border-green-600 h-8">
+
+                <input
+                  class="table-input"
+                  type="text"
+                  value="<%= item.purchaseDate 
+                    ? new Date(item.purchaseDate).toLocaleDateString('en-GB', {
+                        day: '2-digit',
+                        month: '2-digit',
+                        year: '2-digit'
+                      }) 
+                    : '' %>"
+                />
+
+              </td>
+
+              <!-- QUANTITY -->
+
+              <td class="border border-green-600">
+
+                <input
+                  class="table-input qty-input"
+                  type="number"
+                  value="<%= item.quantity || '' %>"
+                />
+
+              </td>
+
+              <!-- WEIGHT -->
+
+              <td class="border border-green-600">
+
+                <input
+                  class="table-input weight-input"
+                  type="number"
+                  value="<%= item.weight || '' %>"
+                />
+
+              </td>
+
+              <!-- RATE -->
+
+              <td class="border border-green-600">
+
+                <input
+                  class="table-input rate-input"
+                  type="number"
+                  value="<%= item.rate || '' %>"
+                />
+
+              </td>
+
+              <!-- AMOUNT -->
+
+              <td class="border border-green-600">
+
+                <input
+                  disabled
+                  class="table-input amount-input"
+                  type="number"
+                  value="<%= item.amount || '' %>"
+                />
+
+              </td>
+
+            </tr>
+
+          <% } %>
+
+          <!-- TOTAL AMOUNT -->
+
+          <tr>
+
+            <td class="border border-green-600" colspan="4">
+
+              <div class="my-1 text-right pr-2">
+                <p class="font-bold">Total Amount</p>
+              </div>
+
+            </td>
+
+            <td class="border border-green-600">
+
+              <input
+                disabled
+                class="table-input total-amount-input"
+                type="number"
+                value="<%= billing.totalAmount || '' %>"
+              />
+
+            </td>
+
+          </tr>
+
+          <!-- PAID AMOUNT -->
+
+          <tr>
+
+            <td class="border border-green-600" colspan="4">
+
+              <div class="my-1 text-right pr-2">
+                <p class="font-bold">Paid Amount</p>
+              </div>
+
+            </td>
+
+            <td class="border border-green-600">
+
+              <input
+                class="table-input paid-amount-input"
+                type="number"
+                value="<%= billing.paidAmount || '0' %>"
+              />
+
+            </td>
+
+          </tr>
+
+          <!-- BALANCE AMOUNT -->
+
+          <tr>
+
+            <td class="border border-green-600" colspan="4">
+
+              <div class="my-1 text-right pr-2">
+                <p class="font-bold">Balance Amount</p>
+              </div>
+
+            </td>
+
+            <td class="border border-green-600">
+
+              <input
+                class="table-input balance-amount-input"
+                type="number"
+                value="<%= billing.balanceAmount || '0' %>"
+              />
+
+            </td>
+
+          </tr>
+
+          <!-- GRAND TOTAL -->
+
+          <tr>
+
+            <td class="border border-green-600" colspan="4">
+
+              <div class="my-1 text-right pr-2">
+                <p class="font-bold">Grand Total</p>
+              </div>
+
+            </td>
+
+            <td class="border border-green-600">
+
+              <input
+                disabled
+                class="table-input grand-total-input"
+                type="number"
+                value="<%= billing.grandTotal || '0' %>"
+              />
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+      <!-- FOOTER -->
+
+      <p class="mt-4 text-sm text-green-600 font-bold hindi-font">
+
+        माल लेते समय आप वजन और माल दोनों देख कर लीजिए।<br />
+
+        गाड़ी जाने के बाद शिकायत नहीं सुनी जाएगी।
+
+      </p>
+
+      <p class="text-xs text-center text-green-600 my-2">
+
+        For invoice app development or inquiries, contact:
+
+        <strong>
+          <a href="tel:+918767375792">8767375792</a>
+        </strong>
+
+      </p>
+
+      <!-- PRINT BUTTON -->
+
+      <div class="text-center print">
+
+        <button
+          type="button"
+          class="bg-green-300 border border-green-600 text-md text-black px-2"
+          onclick="saveAndPrint()"
+        >
+          Print
+        </button>
+
+      </div>
+
+    </div>
+
+    <script>
+
+        document.querySelectorAll("input").forEach(input => {
+          input.readOnly = true;
+        });
+
+      function saveAndPrint() {
+        window.print();
+      }
+
+    </script>
+
+  </body>
+</html>
