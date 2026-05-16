@@ -66,6 +66,16 @@ exports.createBilling = async (req, res) => {
             grandTotal
         } = req.body;
 
+        // Validate required fields
+        if (!name || !billNo || !billingDate || !items || !totalAmount || !paidAmount || !balanceAmount || !grandTotal) {
+            return res.status(400).json({
+                success: false,
+                message: 'All fields are required',
+            });
+        }
+
+
+        
         // Parse billing date
         const formattedBillingDate = parseFrontendDate(billingDate);
 
