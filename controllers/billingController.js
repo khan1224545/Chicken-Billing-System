@@ -19,57 +19,94 @@ const generateBillNumber = async () => {
     }
 };
 
+const parseFrontendDate = (dateString) => {
+    if (!dateString) return null;
+
+    const parts = dateString.split('/');
+
+    if (parts.length !== 3) {
+        return null;
+    }
+
+    let [day, month, year] = parts;
+
+    day = parseInt(day);
+    month = parseInt(month);
+    year = parseInt(year);
+
+    // Convert 2-digit year to 4-digit
+    if (year < 100) {
+        year += 2000;
+    }
+
+    const parsedDate = new Date(year, month - 1, day);
+
+    // Validate date
+    if (
+        parsedDate.getDate() !== day ||
+        parsedDate.getMonth() !== month - 1 ||
+        parsedDate.getFullYear() !== year
+    ) {
+        return null;
+    }
+
+    return parsedDate;
+};
+
 exports.createBilling = async (req, res) => {
     try {
-        const { name, billNo, billingDate, items, totalAmount, paidAmount, balanceAmount, grandTotal } = req.body;
+        const {
+            name,
+            billNo,
+            billingDate,
+            items,
+            totalAmount,
+            paidAmount,
+            balanceAmount,
+            grandTotal
+        } = req.body;
 
-        // Validate required fields
-        if (!name || !billNo || !billingDate || !items || !totalAmount || !paidAmount || !balanceAmount || !grandTotal) {
+        // Parse billing date
+        const formattedBillingDate = parseFrontendDate(billingDate);
+
+        if (!formattedBillingDate) {
             return res.status(400).json({
                 success: false,
-                message: 'All fields are required',
+                message: 'Invalid billing date format',
             });
         }
 
-        // Auto-generate bill number
-        // const billNo = await generateBillNumber();
+        // Parse item purchase dates
+        const formattedItems = (items || []).map(item => ({
+            ...item,
+            purchaseDate: item.purchaseDate
+                ? parseFrontendDate(item.purchaseDate)
+                : null,
+        }));
 
-        let formattedDate = new Date();
-
-        if (billingDate) {
-            const [day, month, year] = billingDate.split('/');
-
-            formattedDate = new Date(
-                year.length === 2 ? `20${year}` : year,
-                month - 1,
-                day
-            );
-        }
-
-        // Create new billing record
         const newBilling = new Billing({
             billNo,
             name,
-            billingDate: formattedDate,
-            items: items || [],
-            totalAmount: totalAmount || 0,
-            paidAmount: paidAmount || 0,
-            balanceAmount: balanceAmount || 0,
-            grandTotal: grandTotal || 0,
+            billingDate: formattedBillingDate,
+            items: formattedItems,
+            totalAmount,
+            paidAmount,
+            balanceAmount,
+            grandTotal,
         });
 
-        // Save to database
         const savedBilling = await newBilling.save();
 
         res.status(201).json({
             success: true,
-            message: 'Billing record created successfully',
+            message: 'Billing created successfully',
             data: savedBilling,
         });
+
     } catch (error) {
         res.status(500).json({
             success: false,
-            message: 'Error creating billing record',
+            message: 'Error creating billing',
             error: error.message,
         });
     }
